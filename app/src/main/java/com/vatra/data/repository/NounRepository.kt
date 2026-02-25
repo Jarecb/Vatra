@@ -9,4 +9,8 @@ class NounRepository(private val nounDao: NounDao) {
     fun getNoun(id: Long): Flow<Noun> {
         return nounDao.getNoun(id)
     }
+
+    fun getNouns(ids: List<Long>): Flow<List<Noun>> {
+        return nounDao.getNouns(ids)
+    }
 }

@@ -20,5 +20,7 @@ data class WordProgress(
     val nounId: Long,
     val correctAnswers: Int = 0,
     val totalAnswers: Int = 0,
-    val lastReviewed: Long = System.currentTimeMillis()
+    val lastReviewed: Long = System.currentTimeMillis(),
+    val nextReview: Long = System.currentTimeMillis(),
+    val easeFactor: Float = 2.5f
 )

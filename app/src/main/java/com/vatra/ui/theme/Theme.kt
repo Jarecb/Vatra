@@ -7,22 +7,25 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
 private val DarkColorPalette = darkColorScheme(
-    primary = Purple200,
-    secondary = Teal200
+    primary = VatraColors.Purple200,
+    secondary = VatraColors.Teal200,
+    background = VatraColors.Black,
+    surface = VatraColors.Black,
+    onPrimary = VatraColors.Black,
+    onSecondary = VatraColors.White,
+    onBackground = VatraColors.White,
+    onSurface = VatraColors.White,
 )
 
 private val LightColorPalette = lightColorScheme(
-    primary = Purple500,
-    secondary = Teal200
-
-    /* Other default colors to override
-    background = Color.White,
-    surface = Color.White,
-    onPrimary = Color.White,
-    onSecondary = Color.Black,
-    onBackground = Color.Black,
-    onSurface = Color.Black,
-    */
+    primary = VatraColors.Purple500,
+    secondary = VatraColors.Teal200,
+    background = VatraColors.White,
+    surface = VatraColors.White,
+    onPrimary = VatraColors.White,
+    onSecondary = VatraColors.Black,
+    onBackground = VatraColors.Black,
+    onSurface = VatraColors.Black,
 )
 
 @Composable

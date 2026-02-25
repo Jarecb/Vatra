@@ -3,15 +3,23 @@ package com.vatra
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.vatra.composables.CourseScreen
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.navigation.compose.rememberNavController
+import com.vatra.navigation.NavGraph
 import com.vatra.ui.theme.VatraTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        installSplashScreen()
         setContent {
             VatraTheme {
-                CourseScreen()
+                val navController = rememberNavController()
+                NavGraph.Build(navController)
+
+                intent?.getStringExtra("destination")?.let {
+                    navController.navigate(it)
+                }
             }
         }
     }

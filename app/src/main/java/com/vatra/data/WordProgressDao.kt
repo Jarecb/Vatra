@@ -13,4 +13,7 @@ interface WordProgressDao {
 
     @Query("SELECT * FROM word_progress WHERE userId = :userId")
     fun getProgressForUser(userId: Long): Flow<List<WordProgress>>
+
+    @Query("SELECT * FROM word_progress WHERE userId = :userId AND nextReview <= :currentTime")
+    fun getDueForReview(userId: Long, currentTime: Long): Flow<List<WordProgress>>
 }

@@ -10,12 +10,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [Noun::class, Lesson::class, WordProgress::class], version = 2) // Bump version
+@Database(entities = [Noun::class, Lesson::class, WordProgress::class, Verb::class], version = 6) // Bump version
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun nounDao(): NounDao
     abstract fun lessonDao(): LessonDao
     abstract fun wordProgressDao(): WordProgressDao
+    abstract fun verbDao(): VerbDao
 
     companion object {
         @Volatile
@@ -35,6 +36,7 @@ abstract class AppDatabase : RoomDatabase() {
                         CoroutineScope(Dispatchers.IO).launch {
                             val nounDao = getDatabase(context).nounDao()
                             val lessonDao = getDatabase(context).lessonDao()
+                            val verbDao = getDatabase(context).verbDao()
 
                             nounDao.insert(
                                 Noun(
@@ -48,7 +50,8 @@ abstract class AppDatabase : RoomDatabase() {
                                             NumberEnum.PLURAL to "fetelor"
                                         )
                                     ),
-                                    gender = Gender.FEMININE
+                                    gender = Gender.FEMININE,
+                                    exampleSentences = listOf("Fata citește o carte.")
                                 )
                             )
 
@@ -56,7 +59,29 @@ abstract class AppDatabase : RoomDatabase() {
                                 Lesson(
                                     title = "Lesson 1: Common Feminine Nouns",
                                     description = "An introduction to common feminine nouns in Romanian.",
-                                    nounIds = listOf(1)
+                                    lessonType = LessonType.NOUN,
+                                    wordIds = listOf(1)
+                                )
+                            )
+
+                            verbDao.insert(
+                                Verb(
+                                    infinitive = "a fi",
+                                    presentIndicative = mapOf(
+                                        Person.FIRST to mapOf(NumberEnum.SINGULAR to "sunt"),
+                                        Person.SECOND to mapOf(NumberEnum.SINGULAR to "ești"),
+                                        Person.THIRD to mapOf(NumberEnum.SINGULAR to "este")
+                                    ),
+                                    exampleSentences = listOf("Eu sunt student.")
+                                )
+                            )
+
+                            lessonDao.insert(
+                                Lesson(
+                                    title = "Lesson 2: Basic Verb Conjugation",
+                                    description = "Learn the present tense of the verb \"a fi\".",
+                                    lessonType = LessonType.VERB,
+                                    wordIds = listOf(1)
                                 )
                             )
                         }

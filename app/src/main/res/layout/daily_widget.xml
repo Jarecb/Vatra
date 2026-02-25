@@ -3,12 +3,26 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="16dp">
 
     <TextView
-        android:id="@+id/widget_text"
+        android:id="@+id/widget_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello, Vatra!" />
+        android:text="Vatra Daily Review" />
+
+    <TextView
+        android:id="@+id/widget_review_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0 words to review" />
+
+    <Button
+        android:id="@+id/widget_review_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Review Now" />
 
 </LinearLayout>

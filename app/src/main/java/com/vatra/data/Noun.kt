@@ -27,5 +27,6 @@ data class Noun(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val forms: Map<CaseEnum, Map<NumberEnum, String>>,
-    val gender: Gender
+    val gender: Gender,
+    val exampleSentences: List<String> // We will need a TypeConverter for this
 )

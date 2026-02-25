@@ -12,4 +12,7 @@ interface LessonDao {
 
     @Query("SELECT * FROM lessons")
     fun getAllLessons(): Flow<List<Lesson>>
+
+    @Query("SELECT * FROM lessons WHERE id = :lessonId")
+    fun getLesson(lessonId: Long): Flow<Lesson>
 }

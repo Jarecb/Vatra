@@ -12,4 +12,7 @@ interface NounDao {
 
     @Query("SELECT * FROM nouns WHERE id = :id")
     fun getNoun(id: Long): Flow<Noun>
+
+    @Query("SELECT * FROM nouns WHERE id IN (:ids)")
+    fun getNouns(ids: List<Long>): Flow<List<Noun>>
 }

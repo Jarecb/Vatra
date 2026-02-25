@@ -22,7 +22,8 @@ class NeuterNavigatorViewModel : ViewModel() {
                     NumberEnum.PLURAL to "cărți"
                 )
             ),
-            gender = Gender.FEMININE
+            gender = Gender.FEMININE,
+            exampleSentences = emptyList()
         )
     )
     val noun: StateFlow<Noun> = _noun.asStateFlow()
