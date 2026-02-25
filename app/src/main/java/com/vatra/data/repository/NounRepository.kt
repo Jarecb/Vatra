@@ -13,4 +13,8 @@ class NounRepository(private val nounDao: NounDao) {
     fun getNouns(ids: List<Long>): Flow<List<Noun>> {
         return nounDao.getNouns(ids)
     }
+
+    fun searchNouns(query: String): Flow<List<Noun>> {
+        return nounDao.searchNouns(query)
+    }
 }

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Lesson 1: Common Feminine Nouns",
+    "description": "An introduction to common feminine nouns in Romanian.",
+    "lessonType": "NOUN",
+    "wordIds": [1, 2]
+  },
+  {
+    "id": 2,
+    "title": "Lesson 2: Basic Verb Conjugation",
+    "description": "Learn the present tense of the verb \"a fi\".",
+    "lessonType": "VERB",
+    "wordIds": [1]
+  },
+  {
+    "id": 3,
+    "title": "Lesson 3: The Verb 'a avea'",
+    "description": "Learn the present tense of the verb \"a avea\".",
+    "lessonType": "VERB",
+    "wordIds": [2]
+  }
+]

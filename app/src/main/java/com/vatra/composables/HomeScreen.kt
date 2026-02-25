@@ -7,9 +7,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -31,7 +32,7 @@ fun HomeScreen(navController: NavController) {
                 navController = navController,
                 title = "Courses",
                 description = "Learn new words and concepts.",
-                icon = Icons.Default.MenuBook,
+                icon = Icons.AutoMirrored.Filled.MenuBook,
                 route = NavGraph.COURSE_SCREEN
             )
         }
@@ -40,8 +41,8 @@ fun HomeScreen(navController: NavController) {
                 navController = navController,
                 title = "Grammar Sentinel",
                 description = "Check your grammar with AI.",
-                icon = Icons.Default.Chat,
-                route = "grammar_sentinel" // We will define this route later
+                icon = Icons.AutoMirrored.Filled.Chat,
+                route = NavGraph.GRAMMAR_SENTINEL_SCREEN
             )
         }
         item {
@@ -50,7 +51,7 @@ fun HomeScreen(navController: NavController) {
                 title = "Pronunciation",
                 description = "Practice your pronunciation.",
                 icon = Icons.Default.RecordVoiceOver,
-                route = "pronunciation" // We will define this route later
+                route = NavGraph.PRONUNCIATION_SCREEN
             )
         }
         item {
@@ -59,7 +60,25 @@ fun HomeScreen(navController: NavController) {
                 title = "Cratimă Lab",
                 description = "Practice hyphenation.",
                 icon = Icons.Default.Spellcheck,
-                route = "cratima_lab" // We will define this route later
+                route = NavGraph.CRATIMA_LAB_SCREEN
+            )
+        }
+        item {
+            FeatureCard(
+                navController = navController,
+                title = "Dictionary",
+                description = "Search for words and definitions.",
+                icon = Icons.Default.Search,
+                route = NavGraph.DICTIONARY_SCREEN
+            )
+        }
+        item {
+            FeatureCard(
+                navController = navController,
+                title = "Conversation",
+                description = "Practice your conversation skills with an AI.",
+                icon = Icons.AutoMirrored.Filled.Chat,
+                route = NavGraph.CONVERSATION_SCREEN
             )
         }
     }

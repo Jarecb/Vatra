@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "infinitive": "a fi",
+    "presentIndicative": {
+      "FIRST": {
+        "SINGULAR": "sunt"
+      },
+      "SECOND": {
+        "SINGULAR": "ești"
+      },
+      "THIRD": {
+        "SINGULAR": "este"
+      }
+    },
+    "exampleSentences": ["Eu sunt student."]
+  },
+  {
+    "id": 2,
+    "infinitive": "a avea",
+    "presentIndicative": {
+      "FIRST": {
+        "SINGULAR": "am"
+      },
+      "SECOND": {
+        "SINGULAR": "ai"
+      },
+      "THIRD": {
+        "SINGULAR": "are"
+      }
+    },
+    "exampleSentences": ["Eu am o mașină."]
+  }
+]

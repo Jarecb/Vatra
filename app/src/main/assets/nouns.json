@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "forms": {
+      "NOMINATIVE": {
+        "SINGULAR": "fată",
+        "PLURAL": "fete"
+      },
+      "GENITIVE": {
+        "SINGULAR": "fetei",
+        "PLURAL": "fetelor"
+      }
+    },
+    "gender": "FEMININE",
+    "exampleSentences": ["Fata citește o carte."]
+  },
+  {
+    "id": 2,
+    "forms": {
+      "NOMINATIVE": {
+        "SINGULAR": "băiat",
+        "PLURAL": "băieți"
+      },
+      "GENITIVE": {
+        "SINGULAR": "băiatului",
+        "PLURAL": "băieților"
+      }
+    },
+    "gender": "MASCULINE",
+    "exampleSentences": ["Băiatul se joacă."]
+  }
+]

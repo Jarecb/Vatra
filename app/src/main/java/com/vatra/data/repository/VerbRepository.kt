@@ -13,4 +13,8 @@ class VerbRepository(private val verbDao: VerbDao) {
     fun getVerbs(ids: List<Long>): Flow<List<Verb>> {
         return verbDao.getVerbs(ids)
     }
+
+    fun searchVerbs(query: String): Flow<List<Verb>> {
+        return verbDao.searchVerbs(query)
+    }
 }

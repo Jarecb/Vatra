@@ -9,8 +9,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.google.gson.Gson
+import com.vatra.composables.ConversationScreen
 import com.vatra.composables.CourseScreen
 import com.vatra.composables.CratimaScreen
+import com.vatra.composables.DictionaryScreen
 import com.vatra.composables.GrammarSentinelScreen
 import com.vatra.composables.HomeScreen
 import com.vatra.composables.LessonScreen
@@ -26,6 +28,8 @@ object NavGraph {
     const val GRAMMAR_SENTINEL_SCREEN = "grammar_sentinel?sentence={sentence}"
     const val PRONUNCIATION_SCREEN = "pronunciation"
     const val CRATIMA_LAB_SCREEN = "cratima_lab"
+    const val DICTIONARY_SCREEN = "dictionary"
+    const val CONVERSATION_SCREEN = "conversation"
 
     @Composable
     fun Build(navController: NavHostController) {
@@ -72,6 +76,12 @@ object NavGraph {
             }
             composable(CRATIMA_LAB_SCREEN) {
                 CratimaScreen(navController = navController)
+            }
+            composable(DICTIONARY_SCREEN) {
+                DictionaryScreen(navController = navController)
+            }
+            composable(CONVERSATION_SCREEN) {
+                ConversationScreen(navController = navController)
             }
         }
     }
