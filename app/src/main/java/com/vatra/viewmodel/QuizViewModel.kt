@@ -27,7 +27,7 @@ class QuizViewModel(
     private val verbRepository: VerbRepository,
     private val wordProgressRepository: WordProgressRepository,
     private val srsAlgorithm: SrsAlgorithm,
-    private val lessonType: LessonType,
+    val lessonType: LessonType,
     private val wordIds: List<Long>,
     private val userId: Long = 0 // Default user ID
 ) : ViewModel() {
@@ -52,14 +52,6 @@ class QuizViewModel(
                     .shuffled()
                     .take(3)
                 (incorrectForms + correctForm).shuffled()
-            } else if (currentWord is Verb) {
-                val correctForm = currentWord.presentIndicative.values.first().values.first()
-                val incorrectForms = currentWord.presentIndicative.values
-                    .flatMap { it.values }
-                    .filter { it != correctForm }
-                    .shuffled()
-                    .take(3)
-                (incorrectForms + correctForm).shuffled()
             } else {
                 emptyList()
             }
@@ -68,8 +60,15 @@ class QuizViewModel(
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    private val _userAnswer = MutableStateFlow("")
+    val userAnswer: StateFlow<String> = _userAnswer.asStateFlow()
+
     init {
         loadQuestions()
+    }
+
+    fun onUserAnswerChange(answer: String) {
+        _userAnswer.value = answer
     }
 
     private fun loadQuestions() {
@@ -82,7 +81,7 @@ class QuizViewModel(
         }
     }
 
-    fun answerQuestion(selectedOption: String) {
+    fun answerQuestion(selectedOption: String? = null) {
         viewModelScope.launch {
             val currentWord = questions.value[currentQuestionIndex.value]
             val isCorrect = if (currentWord is Noun) {
@@ -90,7 +89,7 @@ class QuizViewModel(
                 selectedOption == correctForm
             } else if (currentWord is Verb) {
                 val correctForm = currentWord.presentIndicative.values.first().values.first()
-                selectedOption == correctForm
+                _userAnswer.value.equals(correctForm, ignoreCase = true)
             } else {
                 false
             }
@@ -108,6 +107,7 @@ class QuizViewModel(
 
             if (_currentQuestionIndex.value < _questions.value.size - 1) {
                 _currentQuestionIndex.value++
+                _userAnswer.value = ""
             } else {
                 // End of quiz
             }

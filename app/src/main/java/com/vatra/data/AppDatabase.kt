@@ -10,7 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-@Database(entities = [Noun::class, Lesson::class, WordProgress::class, Verb::class], version = 6) // Bump version
+@Database(entities = [Noun::class, Lesson::class, WordProgress::class, Verb::class], version = 7) // Bump version
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun nounDao(): NounDao
@@ -75,6 +75,17 @@ abstract class AppDatabase : RoomDatabase() {
                                     exampleSentences = listOf("Eu sunt student.")
                                 )
                             )
+                            verbDao.insert(
+                                Verb(
+                                    infinitive = "a avea",
+                                    presentIndicative = mapOf(
+                                        Person.FIRST to mapOf(NumberEnum.SINGULAR to "am"),
+                                        Person.SECOND to mapOf(NumberEnum.SINGULAR to "ai"),
+                                        Person.THIRD to mapOf(NumberEnum.SINGULAR to "are")
+                                    ),
+                                    exampleSentences = listOf("Eu am o mașină.")
+                                )
+                            )
 
                             lessonDao.insert(
                                 Lesson(
@@ -82,6 +93,14 @@ abstract class AppDatabase : RoomDatabase() {
                                     description = "Learn the present tense of the verb \"a fi\".",
                                     lessonType = LessonType.VERB,
                                     wordIds = listOf(1)
+                                )
+                            )
+                            lessonDao.insert(
+                                Lesson(
+                                    title = "Lesson 3: The Verb 'a avea'",
+                                    description = "Learn the present tense of the verb \"a avea\".",
+                                    lessonType = LessonType.VERB,
+                                    wordIds = listOf(2)
                                 )
                             )
                         }

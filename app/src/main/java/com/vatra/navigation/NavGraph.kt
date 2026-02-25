@@ -23,7 +23,7 @@ object NavGraph {
     const val COURSE_SCREEN = "course"
     const val LESSON_SCREEN = "lesson/{lessonId}"
     const val QUIZ_SCREEN = "quiz/{lessonType}/{wordIds}"
-    const val GRAMMAR_SENTINEL_SCREEN = "grammar_sentinel"
+    const val GRAMMAR_SENTINEL_SCREEN = "grammar_sentinel?sentence={sentence}"
     const val PRONUNCIATION_SCREEN = "pronunciation"
     const val CRATIMA_LAB_SCREEN = "cratima_lab"
 
@@ -58,16 +58,20 @@ object NavGraph {
                 val lessonType = LessonType.valueOf(backStackEntry.arguments?.getString("lessonType") ?: "NOUN")
                 val wordIdsJson = backStackEntry.arguments?.getString("wordIds") ?: "[]"
                 val wordIds = Gson().fromJson(wordIdsJson, Array<Long>::class.java).toList()
-                QuizScreen(lessonType = lessonType, wordIds = wordIds)
+                QuizScreen(navController = navController, lessonType = lessonType, wordIds = wordIds)
             }
-            composable(GRAMMAR_SENTINEL_SCREEN) {
-                GrammarSentinelScreen()
+            composable(
+                route = GRAMMAR_SENTINEL_SCREEN,
+                arguments = listOf(navArgument("sentence") { nullable = true })
+            ) { backStackEntry ->
+                val sentence = backStackEntry.arguments?.getString("sentence")
+                GrammarSentinelScreen(navController = navController, sentence = sentence)
             }
             composable(PRONUNCIATION_SCREEN) {
-                SpeechRecognitionScreen()
+                SpeechRecognitionScreen(navController = navController)
             }
             composable(CRATIMA_LAB_SCREEN) {
-                CratimaScreen()
+                CratimaScreen(navController = navController)
             }
         }
     }
