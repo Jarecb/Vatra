@@ -1,23 +1,59 @@
 package com.vatra.net
 
+import android.util.Log
 import com.google.ai.client.generativeai.GenerativeModel
-import com.vatra.BuildConfig
+import com.google.ai.client.generativeai.type.content
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-class GrammarSentinelService {
+class GrammarSentinelService(private val generativeModel: GenerativeModel) {
 
-    suspend fun checkGrammar(sentence: String): String {
-        val generativeModel = GenerativeModel(
-            modelName = "gemini-pro",
-            apiKey = BuildConfig.GEMINI_API_KEY
-        )
+    companion object {
+        private const val TAG = "GrammarSentinelService"
+    }
 
-        val prompt = "You are a Romanian grammar expert. A user wants to know if their sentence is grammatically correct. Analyze the following sentence and provide a concise, helpful explanation of any errors, focusing on the use of cases like Accusative vs. Dative. If the sentence is correct, confirm it and briefly explain why it's well-structured. The sentence is: '$sentence'"
+    suspend fun checkSentence(sentence: String): String? = withContext(Dispatchers.IO) {
+        try {
+            val prompt = """
+                Analyze the following Romanian sentence and identify any errors related to noun cases (Dative vs. Accusative).
+                If there are errors, provide a corrected sentence and explain the grammatical reasoning.
+                If the sentence is grammatically correct, respond with "Correct".
 
-        return try {
-            val response = generativeModel.generateContent(prompt)
-            response.text ?: "Error: Could not get a response from the AI."
+                Sentence: "$sentence"
+
+                Provide the output in the following format:
+                Corrected Sentence: [corrected sentence or original if correct]
+                Explanation: [explanation of the error and correction, or "N/A" if correct]
+            """.trimIndent()
+
+            val response = generativeModel.generateContent(
+                content {
+                    text(prompt)
+                }
+            )
+
+            val rawResult = response.text
+            Log.d(TAG, "Gemini API response: $rawResult")
+
+            // Parse the response to extract corrected sentence and explanation
+            val correctedSentence = rawResult?.substringAfter("Corrected Sentence: ")?.substringBefore("\n")?.trim()
+            val explanation = rawResult?.substringAfter("Explanation: ")?.trim()
+
+            if (correctedSentence == "Correct") {
+                "Correct"
+            } else {
+                val finalExplanation = explanation ?: "Could not analyze."
+                "Incorrect: ${correctedSentence ?: sentence}\nExplanation: $finalExplanation"
+            }
         } catch (e: Exception) {
-            "Error: An error occurred while connecting to the AI service. Please check your network connection and API key."
+            Log.e(TAG, "Error communicating with Gemini API", e)
+            "Error: Could not analyze sentence due to an API error."
         }
+    }
+
+    // Placeholder for other potential grammar checking functionalities
+    fun checkCratima(text: String): String {
+        // TODO: Implement Cratima checker logic
+        return "Cratima check not implemented yet."
     }
 }

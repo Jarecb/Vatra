@@ -15,13 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.vatra.di.GenerativeModelProvider
 import com.vatra.net.GrammarSentinelService
 import com.vatra.viewmodel.ConversationViewModel
-import com.vatra.viewmodel.Message
 
 @Composable
 fun ConversationScreen(navController: NavController) {
-    val grammarService = GrammarSentinelService()
+    val generativeModel = GenerativeModelProvider.getGenerativeModel()
+    val grammarService = GrammarSentinelService(generativeModel)
     val viewModel: ConversationViewModel = viewModel(factory = ConversationViewModel.getFactory(grammarService))
     val messages by viewModel.messages.collectAsState()
     var text by remember { mutableStateOf("") }

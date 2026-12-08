@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Custom build outputs & caches
+/buildSrc/build/
+.kotlin/
+/.idea/kotlinc.xml

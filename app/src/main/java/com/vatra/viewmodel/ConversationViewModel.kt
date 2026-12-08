@@ -22,8 +22,8 @@ class ConversationViewModel(private val grammarService: GrammarSentinelService) 
 
         viewModelScope.launch {
             // Get AI response
-            val aiResponse = grammarService.checkGrammar(text)
-            _messages.value = _messages.value + Message(aiResponse, false)
+            val aiResponse = grammarService.checkSentence(text)
+            _messages.value = _messages.value + Message(aiResponse ?: "", false)
         }
     }
 

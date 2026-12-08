@@ -1,0 +1,52 @@
+[
+  {
+    "word": "fată",
+    "variations": {
+      "NOMINATIVE": "fată",
+      "GENITIVE": "fetei",
+      "DATIVE": "fetei",
+      "ACCUSATIVE": "fată",
+      "VOCATIVE": "fată"
+    }
+  },
+  {
+    "word": "băiat",
+    "variations": {
+      "NOMINATIVE": "băiat",
+      "GENITIVE": "băiatului",
+      "DATIVE": "băiatului",
+      "ACCUSATIVE": "băiat",
+      "VOCATIVE": "băiete"
+    }
+  },
+  {
+    "word": "casă",
+    "variations": {
+      "NOMINATIVE": "casă",
+      "GENITIVE": "casei",
+      "DATIVE": "casei",
+      "ACCUSATIVE": "casă",
+      "VOCATIVE": "casă"
+    }
+  },
+  {
+    "word": "om",
+    "variations": {
+      "NOMINATIVE": "om",
+      "GENITIVE": "omului",
+      "DATIVE": "omului",
+      "ACCUSATIVE": "om",
+      "VOCATIVE": "omule"
+    }
+  },
+  {
+    "word": "carte",
+    "variations": {
+      "NOMINATIVE": "carte",
+      "GENITIVE": "cărții",
+      "DATIVE": "cărții",
+      "ACCUSATIVE": "carte",
+      "VOCATIVE": "carte"
+    }
+  }
+]

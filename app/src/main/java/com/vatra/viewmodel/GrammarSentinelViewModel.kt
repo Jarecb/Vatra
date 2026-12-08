@@ -22,7 +22,8 @@ class GrammarSentinelViewModel(private val grammarService: GrammarSentinelServic
             _isLoading.value = true
             _correction.value = ""
             try {
-                _correction.value = grammarService.checkGrammar(sentence)
+                val result = grammarService.checkSentence(sentence)
+                _correction.value = result ?: ""
             } catch (e: Exception) {
                 _correction.value = "Error: ${e.message}"
             }

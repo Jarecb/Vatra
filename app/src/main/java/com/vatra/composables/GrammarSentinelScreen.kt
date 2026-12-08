@@ -15,12 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.vatra.di.GenerativeModelProvider
 import com.vatra.net.GrammarSentinelService
 import com.vatra.viewmodel.GrammarSentinelViewModel
 
 @Composable
 fun GrammarSentinelScreen(navController: NavController, sentence: String?) {
-    val grammarService = GrammarSentinelService()
+    val generativeModel = GenerativeModelProvider.getGenerativeModel()
+    val grammarService = GrammarSentinelService(generativeModel)
     val viewModel: GrammarSentinelViewModel = viewModel(factory = GrammarSentinelViewModel.getFactory(grammarService))
     val correction by viewModel.correction.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
