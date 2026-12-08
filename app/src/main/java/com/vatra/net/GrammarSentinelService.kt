@@ -6,13 +6,14 @@ import com.google.ai.client.generativeai.type.content
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class GrammarSentinelService(private val generativeModel: GenerativeModel) {
+open class GrammarSentinelService(private val generativeModel: GenerativeModel? = null) {
 
     companion object {
         private const val TAG = "GrammarSentinelService"
     }
 
-    suspend fun checkSentence(sentence: String): String? = withContext(Dispatchers.IO) {
+    open suspend fun checkSentence(sentence: String): String? = withContext(Dispatchers.IO) {
+        val model = generativeModel ?: return@withContext "Error: Generative model unavailable."
         try {
             val prompt = """
                 Analyze the following Romanian sentence and identify any errors related to noun cases (Dative vs. Accusative).
@@ -26,7 +27,7 @@ class GrammarSentinelService(private val generativeModel: GenerativeModel) {
                 Explanation: [explanation of the error and correction, or "N/A" if correct]
             """.trimIndent()
 
-            val response = generativeModel.generateContent(
+            val response = model.generateContent(
                 content {
                     text(prompt)
                 }
@@ -51,7 +52,8 @@ class GrammarSentinelService(private val generativeModel: GenerativeModel) {
         }
     }
 
-    suspend fun checkCratima(text: String): String? = withContext(Dispatchers.IO) {
+    open suspend fun checkCratima(text: String): String? = withContext(Dispatchers.IO) {
+        val model = generativeModel ?: return@withContext "Error: Generative model unavailable."
         try {
             val prompt = """
                 Analyze the following Romanian sentence or text for correct usage of the cratima (hyphen / elision, e.g., m-am, n-are, s-a, c-am, etc.).
@@ -66,7 +68,7 @@ class GrammarSentinelService(private val generativeModel: GenerativeModel) {
                 Explanation: [explanation of cratima usage and correction, or "N/A" if correct]
             """.trimIndent()
 
-            val response = generativeModel.generateContent(
+            val response = model.generateContent(
                 content {
                     text(prompt)
                 }
