@@ -31,6 +31,20 @@ class GrammarSentinelViewModel(private val grammarService: GrammarSentinelServic
         }
     }
 
+    fun checkCratima(text: String) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            _correction.value = ""
+            try {
+                val result = grammarService.checkCratima(text)
+                _correction.value = result ?: ""
+            } catch (e: Exception) {
+                _correction.value = "Error: ${e.message}"
+            }
+            _isLoading.value = false
+        }
+    }
+
     companion object {
         fun getFactory(grammarService: GrammarSentinelService): ViewModelProvider.Factory {
             return object : ViewModelProvider.Factory {

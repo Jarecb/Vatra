@@ -53,7 +53,14 @@ fun GrammarSentinelScreen(navController: NavController, sentence: String?) {
                 onClick = { viewModel.checkGrammar(text) },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Check Grammar")
+                Text("Check Grammar (Dative/Accusative)")
+            }
+
+            Button(
+                onClick = { viewModel.checkCratima(text) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Check Cratima (Hyphenation/Elision)")
             }
 
             if (isLoading) {

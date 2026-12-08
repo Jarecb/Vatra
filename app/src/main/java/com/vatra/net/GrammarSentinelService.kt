@@ -51,9 +51,42 @@ class GrammarSentinelService(private val generativeModel: GenerativeModel) {
         }
     }
 
-    // Placeholder for other potential grammar checking functionalities
-    fun checkCratima(text: String): String {
-        // TODO: Implement Cratima checker logic
-        return "Cratima check not implemented yet."
+    suspend fun checkCratima(text: String): String? = withContext(Dispatchers.IO) {
+        try {
+            val prompt = """
+                Analyze the following Romanian sentence or text for correct usage of the cratima (hyphen / elision, e.g., m-am, n-are, s-a, c-am, etc.).
+                Identify any errors in hyphenation, missing cratima, or incorrect cratima usage.
+                If there are errors, provide corrected text and explain the cratima rules applied.
+                If the text is grammatically correct regarding cratima, respond with "Correct".
+
+                Text: "$text"
+
+                Provide the output in the following format:
+                Corrected Text: [corrected text or original if correct]
+                Explanation: [explanation of cratima usage and correction, or "N/A" if correct]
+            """.trimIndent()
+
+            val response = generativeModel.generateContent(
+                content {
+                    text(prompt)
+                }
+            )
+
+            val rawResult = response.text
+            Log.d(TAG, "Gemini API response (Cratima): $rawResult")
+
+            val correctedText = rawResult?.substringAfter("Corrected Text: ")?.substringBefore("\n")?.trim()
+            val explanation = rawResult?.substringAfter("Explanation: ")?.trim()
+
+            if (correctedText == "Correct") {
+                "Correct"
+            } else {
+                val finalExplanation = explanation ?: "Could not analyze cratima."
+                "Incorrect: ${correctedText ?: text}\nExplanation: $finalExplanation"
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error communicating with Gemini API for Cratima", e)
+            "Error: Could not analyze cratima due to an API error."
+        }
     }
 }
