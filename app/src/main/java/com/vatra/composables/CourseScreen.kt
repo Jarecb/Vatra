@@ -26,11 +26,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.google.gson.Gson
 import com.vatra.data.AppDatabase
 import com.vatra.data.LessonType
 import com.vatra.data.repository.LessonRepository
 import com.vatra.data.repository.WordProgressRepository
+import com.vatra.navigation.LessonRouteBuilder
 import com.vatra.viewmodel.CourseViewModel
 import com.vatra.viewmodel.ReviewViewModel
 
@@ -49,8 +49,7 @@ fun CourseScreen(navController: NavController) {
         Button(onClick = {
             val nounIds = dueForReview.map { it.nounId }
             if (nounIds.isNotEmpty()) {
-                val nounIdsJson = Gson().toJson(nounIds)
-                navController.navigate("quiz/${LessonType.NOUN}/$nounIdsJson")
+                navController.navigate(LessonRouteBuilder.quizRoute(LessonType.NOUN, nounIds))
             }
         }) {
             Text("Review (${dueForReview.size})")

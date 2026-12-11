@@ -20,13 +20,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.google.gson.Gson
 import com.vatra.data.AppDatabase
 import com.vatra.data.LessonType
 import com.vatra.data.repository.LessonRepository
 import com.vatra.data.repository.NounRepository
 import com.vatra.data.repository.VerbRepository
-import com.vatra.navigation.NavGraph
+import com.vatra.navigation.LessonRouteBuilder
 import com.vatra.viewmodel.LessonViewModel
 
 @Composable
@@ -48,8 +47,7 @@ fun LessonScreen(navController: NavController, lessonId: Long) {
             Column(modifier = Modifier.padding(paddingValues).padding(16.dp)) {
                 Text(text = lessonData.description, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 8.dp))
                 Button(onClick = {
-                    val wordIdsJson = Gson().toJson(lessonData.wordIds)
-                    navController.navigate("${NavGraph.QUIZ_SCREEN}/${lessonData.lessonType}/$wordIdsJson")
+                    navController.navigate(LessonRouteBuilder.quizRoute(lessonData.lessonType, lessonData.wordIds))
                 }) {
                     Text("Start Quiz")
                 }
@@ -61,7 +59,7 @@ fun LessonScreen(navController: NavController, lessonId: Long) {
                                 noun.exampleSentences.forEach { sentence ->
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(text = sentence, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 8.dp).weight(1f))
-                                        TextButton(onClick = { navController.navigate("${NavGraph.GRAMMAR_SENTINEL_SCREEN}?sentence=$sentence") }) {
+                                        TextButton(onClick = { navController.navigate(LessonRouteBuilder.grammarSentinelRoute(sentence)) }) {
                                             Text("Tell me more")
                                         }
                                     }
@@ -77,7 +75,7 @@ fun LessonScreen(navController: NavController, lessonId: Long) {
                                 verb.exampleSentences.forEach { sentence ->
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(text = sentence, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 8.dp).weight(1f))
-                                        TextButton(onClick = { navController.navigate("${NavGraph.GRAMMAR_SENTINEL_SCREEN}?sentence=$sentence") }) {
+                                        TextButton(onClick = { navController.navigate(LessonRouteBuilder.grammarSentinelRoute(sentence)) }) {
                                             Text("Tell me more")
                                         }
                                     }

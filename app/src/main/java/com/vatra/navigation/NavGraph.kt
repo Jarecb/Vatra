@@ -24,8 +24,8 @@ object NavGraph {
     const val HOME_SCREEN = "home"
     const val COURSE_SCREEN = "course"
     const val LESSON_SCREEN = "lesson/{lessonId}"
-    const val QUIZ_SCREEN = "quiz/{lessonType}/{wordIds}"
-    const val GRAMMAR_SENTINEL_SCREEN = "grammar_sentinel?sentence={sentence}"
+    const val QUIZ_SCREEN = LessonRouteBuilder.QUIZ_ROUTE_PATTERN
+    const val GRAMMAR_SENTINEL_SCREEN = LessonRouteBuilder.GRAMMAR_SENTINEL_ROUTE_PATTERN
     const val PRONUNCIATION_SCREEN = "pronunciation"
     const val CRATIMA_LAB_SCREEN = "cratima_lab"
     const val DICTIONARY_SCREEN = "dictionary"
