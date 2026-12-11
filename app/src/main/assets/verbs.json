@@ -2,6 +2,7 @@
   {
     "id": 1,
     "infinitive": "a fi",
+    "englishGloss": "to be",
     "presentIndicative": {
       "FIRST": {
         "SINGULAR": "sunt"
@@ -18,6 +19,7 @@
   {
     "id": 2,
     "infinitive": "a avea",
+    "englishGloss": "to have",
     "presentIndicative": {
       "FIRST": {
         "SINGULAR": "am"

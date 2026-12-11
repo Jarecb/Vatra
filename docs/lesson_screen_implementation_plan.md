@@ -68,6 +68,8 @@ Steps within the same phase marked as **Parallelizable** have zero mutual depend
   * **Red:** Write `LessonRouteBuilderTest` asserting exact route strings for `NOUN`/`VERB` quizzes and `Uri.encode()` handling of `?`, `&`, `#`, `%`, spaces, and Romanian diacritics (`ă, â, î, ș, ț`).
   * **Green:** Implement `LessonRouteBuilder` as a pure, single-responsibility class (`Cognitive Complexity ≤ 3`).
   * **Refactor:** Eliminate hardcoded route literals across navigation callers (DRY).
+  * **Implementation outcome:** Completed on `feature/lesson-1-1-routes`. Added `LessonRouteBuilder` and tests for NOUN/VERB quiz routes and punctuation/diacritics round-trip; updated `NavGraph`, `LessonScreen`, and `CourseScreen` to use shared route patterns/builders.
+  * **Verification:** `:app:testDebugUnitTest` passed in the step worktree; `git diff --check` passed. The first attempt lacked an SDK path; rerunning with the installed SDK configured succeeded.
 * **Step 1.2: Domain Use Cases (`FR-2.3`, `FR-2.5`, `FR-3.1`, `FR-3.2`, `AC-11`–`AC-14`)**
   * **Red:** Write unit tests for:
     * `GetLessonDetailUseCase` (maps missing inflections to `"N/A"`, never blank strings — `AC-7`).
@@ -75,12 +77,18 @@ Steps within the same phase marked as **Parallelizable** have zero mutual depend
     * `EvaluateMicroCheckUseCase` (validates answer selection and returns explanation).
     * `CalculateLessonProgressUseCase` (computes `0.0f..1.0f` ratio; handles empty word lists safely without division by zero).
   * **Green & Refactor:** Keep each Use Case single-purpose with cognitive complexity `< 6` and ≥ 97% Pitest kill rate.
+  * **Implementation outcome:** Implemented on `feature/lesson-1-2-usecases` as Android/Compose-independent use cases with focused tests for safe inflections, bookmark toggling, micro-check answers, and bounded progress.
+  * **Verification and follow-up:** Six use-case tests passed and `git diff --check` passed. Bookmark behavior currently has a testable repository contract but no persistence adapter because `WordProgress` has no bookmark field; persistence/wiring remains follow-up work. Mutation testing was not run because the step 0.1 Pitest gate is not configured.
 * **Step 1.3: JSON Schema Expansion & Safe Inflection Mapper (`FR-1.4`, `AC-6`, `AC-7`)**
   * **Red:** Write `ContentMapperTest` covering valid lessons, missing optional fields, and empty inflection maps.
   * **Green:** Update `lessons.json`, `nouns.json`, `verbs.json` with CEFR levels, estimated time, learning goals, grammar spotlights, English glosses, and micro-check items; implement `ContentMapper`.
+  * **Implementation outcome:** Completed on `feature/lesson-1-3-content-mapper`. Added `ContentMapper`, updated `ContentLoader`, and expanded lesson/noun/verb assets with lesson metadata, translations/glosses, and micro-check content. Missing inflections are safely filtered. Persisted Room entities were unchanged, so no migration was required.
+  * **Verification:** Six focused mapper/content tests passed; bundled JSON records and required forms/answer references were validated; `git diff --check` passed. No dependencies were added.
 * **Step 1.4: `ro-RO` TTS Adapter (`FR-2.2`, `AC-9`, `AC-10`)**
   * **Red:** Write `AndroidRomanianTtsPlayerTest` verifying `Locale("ro", "RO")` setup, `1.0x`/`0.75x` rate changes, utterance lifecycle callbacks, and graceful fallback (`isAvailable = false`) when `LANG_MISSING_DATA` or `LANG_NOT_SUPPORTED` occurs.
   * **Green & Refactor:** Implement `AndroidRomanianTtsPlayer` adhering to ISP contracts.
+  * **Implementation outcome:** Completed on `feature/lesson-1-4-tts`. Added `SpeechContracts` and an injectable `AndroidRomanianTtsPlayer` wrapper with initialization/shutdown lifecycle handling.
+  * **Verification:** Five focused JVM tests passed for locale, normal/slow rates, utterance lifecycle, unavailable voice fallback, and shutdown. No dependency changes or blockers reported.
 
 ---
 

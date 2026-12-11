@@ -1,6 +1,8 @@
 [
   {
     "id": 1,
+    "lemma": "fată",
+    "englishGloss": "girl",
     "forms": {
       "NOMINATIVE": {
         "SINGULAR": "fată",
@@ -16,6 +18,8 @@
   },
   {
     "id": 2,
+    "lemma": "băiat",
+    "englishGloss": "boy",
     "forms": {
       "NOMINATIVE": {
         "SINGULAR": "băiat",

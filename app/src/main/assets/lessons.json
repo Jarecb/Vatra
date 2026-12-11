@@ -4,20 +4,86 @@
     "title": "Lesson 1: Common Feminine Nouns",
     "description": "An introduction to common feminine nouns in Romanian.",
     "lessonType": "NOUN",
-    "wordIds": [1, 2]
+    "wordIds": [1, 2],
+    "cefrLevel": "A1",
+    "estimatedMinutes": 8,
+    "learningGoals": [
+      "Recognize common nouns for people",
+      "Identify masculine and feminine noun gender"
+    ],
+    "grammarSpotlights": [
+      "Nominative singular and plural forms",
+      "Feminine and masculine noun gender"
+    ],
+    "microChecks": [
+      {
+        "id": "lesson-1-gender",
+        "prompt": "Which word means “girl”?",
+        "options": [
+          {"id": "a", "text": "băiat"},
+          {"id": "b", "text": "fată"}
+        ],
+        "correctOptionId": "b",
+        "explanation": "Fată means “girl”; băiat means “boy”."
+      }
+    ]
   },
   {
     "id": 2,
     "title": "Lesson 2: Basic Verb Conjugation",
     "description": "Learn the present tense of the verb \"a fi\".",
     "lessonType": "VERB",
-    "wordIds": [1]
+    "wordIds": [1],
+    "cefrLevel": "A1",
+    "estimatedMinutes": 10,
+    "learningGoals": [
+      "Recognize the infinitive a fi",
+      "Use common present-tense forms of a fi"
+    ],
+    "grammarSpotlights": [
+      "Present indicative",
+      "Subject pronouns with a fi"
+    ],
+    "microChecks": [
+      {
+        "id": "lesson-2-a-fi",
+        "prompt": "Complete: Eu ___ student.",
+        "options": [
+          {"id": "a", "text": "sunt"},
+          {"id": "b", "text": "ești"}
+        ],
+        "correctOptionId": "a",
+        "explanation": "Eu sunt means “I am”."
+      }
+    ]
   },
   {
     "id": 3,
     "title": "Lesson 3: The Verb 'a avea'",
     "description": "Learn the present tense of the verb \"a avea\".",
     "lessonType": "VERB",
-    "wordIds": [2]
+    "wordIds": [2],
+    "cefrLevel": "A1",
+    "estimatedMinutes": 10,
+    "learningGoals": [
+      "Recognize the infinitive a avea",
+      "Use common present-tense forms of a avea"
+    ],
+    "grammarSpotlights": [
+      "Present indicative",
+      "Person and number agreement"
+    ],
+    "microChecks": [
+      {
+        "id": "lesson-3-a-avea",
+        "prompt": "Complete: Tu ___ o mașină.",
+        "options": [
+          {"id": "a", "text": "are"},
+          {"id": "b", "text": "ai"}
+        ],
+        "correctOptionId": "b",
+        "explanation": "Tu ai means “you have” when speaking to one person."
+      }
+    ]
   }
 ]
